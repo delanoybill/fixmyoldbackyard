@@ -64,7 +64,8 @@ export const GUIDES: Guide[] = [
     subtitle: "Shade, Style & Building It Right",
     cover: "/images/guide-patio-cover.jpg",
     pages: "19 pages",
-    price: "$14.95",
+    price: "$12.95",
+    buyUrl: "https://payhip.com/b/oZFKp",
     topics: ["Costs", "Cover types", "Permits", "Fans & lights", "Checklist"],
   },
   {
