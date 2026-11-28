@@ -71,16 +71,20 @@ export const GUIDES: Guide[] = [
   {
     number: 3,
     title: "The Landscaping Guide",
-    subtitle: "Coming next in the series",
+    subtitle: "Plants, Water & Building It Right",
+    cover: "/images/guide-landscaping.jpg",
+    pages: "20 pages",
     price: "$14.95",
-    topics: ["Plants", "Irrigation", "Turf", "Lighting"],
+    topics: ["Costs", "Turf vs. grass", "Rebates", "Irrigation", "Walls", "Checklist"],
   },
   {
     number: 4,
     title: "The Pool Remodel Guide",
-    subtitle: "Coming next in the series",
+    subtitle: "Resurfacing, Tile, Decks & Doing It Right",
+    cover: "/images/guide-pool.jpg",
+    pages: "16 pages",
     price: "$14.95",
-    topics: ["Resurfacing", "Coping", "Decking", "Equipment"],
+    topics: ["Costs", "Finishes", "Tile & coping", "Equipment", "Safety", "Checklist"],
   },
 ];
 
