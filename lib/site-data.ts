@@ -83,7 +83,8 @@ export const GUIDES: Guide[] = [
     subtitle: "Resurfacing, Tile, Decks & Doing It Right",
     cover: "/images/guide-pool.jpg",
     pages: "16 pages",
-    price: "$14.95",
+    price: "$12.95",
+    buyUrl: "https://payhip.com/b/tGzJw",
     topics: ["Costs", "Finishes", "Tile & coping", "Equipment", "Safety", "Checklist"],
   },
 ];
