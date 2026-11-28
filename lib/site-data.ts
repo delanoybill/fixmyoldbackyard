@@ -74,7 +74,8 @@ export const GUIDES: Guide[] = [
     subtitle: "Plants, Water & Building It Right",
     cover: "/images/guide-landscaping.jpg",
     pages: "20 pages",
-    price: "$14.95",
+    price: "$12.95",
+    buyUrl: "https://payhip.com/b/W3nrd",
     topics: ["Costs", "Turf vs. grass", "Rebates", "Irrigation", "Walls", "Checklist"],
   },
   {
