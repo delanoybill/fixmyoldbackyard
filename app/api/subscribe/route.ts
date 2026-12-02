@@ -46,8 +46,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Please enter a valid email address." }, { status: 400, headers });
   }
 
-  const key = process.env.MAILERLITE_API_KEY;
-  const group = process.env.MAILERLITE_GROUP_ID;
+  const key = process.env.MAILERLITE_API_KEY?.trim();
+  const group = process.env.MAILERLITE_GROUP_ID?.trim();
   if (!key) {
     return NextResponse.json({ ok: false, error: "Signup isn't switched on yet." }, { status: 503, headers });
   }
