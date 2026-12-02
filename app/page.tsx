@@ -3,6 +3,7 @@ import { SITE, GUIDES } from "@/lib/site-data";
 import { BookPromo } from "@/components/book-promo";
 import { GuideCard } from "@/components/guide-card";
 import { BLOG_POSTS } from "@/lib/blog-data";
+import { NewsletterSection } from "@/components/newsletter-section";
 
 const CATEGORIES = [
   {
@@ -86,6 +87,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <NewsletterSection source="home" />
 
       <section className="mx-auto max-w-7xl px-6 py-16">
         <h2 className="text-2xl font-bold">Learn by Project Type</h2>

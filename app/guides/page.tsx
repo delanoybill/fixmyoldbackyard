@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GUIDES } from "@/lib/site-data";
 import { GuideCard } from "@/components/guide-card";
 import { BookPromo } from "@/components/book-promo";
+import { NewsletterSection } from "@/components/newsletter-section";
 
 export const metadata: Metadata = {
   title: "Fix My Old Backyard Guides | Short, Practical PDF Guides",
@@ -32,6 +33,7 @@ export default function GuidesPage() {
           ))}
         </div>
       </section>
+      <NewsletterSection source="guides" />
       <BookPromo />
     </main>
   );
