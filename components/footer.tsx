@@ -28,6 +28,11 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/contractors" className="hover:text-emerald-600">
+                For Contractors: Custom Editions
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
