@@ -126,7 +126,7 @@ export default function Home() {
         <p className="mt-4 max-w-2xl text-muted-foreground">
           Short, practical PDFs, one project each: real costs, layouts, permits and a checklist.
         </p>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {GUIDES.map((g) => (
             <GuideCard key={g.number} guide={g} />
           ))}

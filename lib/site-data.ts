@@ -88,6 +88,16 @@ export const GUIDES: Guide[] = [
     buyUrl: "https://payhip.com/b/tGzJw",
     topics: ["Costs", "Finishes", "Tile & coping", "Equipment", "Safety", "Checklist"],
   },
+  {
+    number: 5,
+    title: "The Home Electrical Guide",
+    subtitle: "EV Chargers, Solar, Generators & Backyard Power",
+    cover: "/images/guide-electrical.jpg",
+    pages: "18 pages",
+    price: "$14.95",
+    buyUrl: "https://payhip.com/b/4Oq3C",
+    topics: ["Panel upgrades", "EV charging", "Solar & batteries", "Generators", "Backyard power", "Checklist"],
+  },
 ];
 
 export const DESIGN_OFFER = {
