@@ -1,30 +1,17 @@
-import { put } from "@vercel/blob";
 import { NextResponse } from "next/server";
+import {
+  type ContractorApplication,
+  blobUrl,
+  cleanStr as str,
+  missingItems,
+  newId,
+  newToken,
+  saveApplication,
+  syncContractorToMailerLite,
+  updateLink,
+} from "@/lib/contractor-store";
 
-export type ContractorApplication = {
-  submittedAt: string;
-  company: string;
-  contactName: string;
-  email: string;
-  phone: string;
-  website?: string;
-  license?: string;
-  trade: string;
-  serviceArea?: string;
-  guides: string[];
-  quantity: string;
-  foreword: string;
-  backCoverTagline?: string;
-  notes?: string;
-  headshotUrl?: string;
-  logoUrl?: string;
-  projectPhotoUrls: string[];
-  photoRightsConfirmed: boolean;
-};
-
-const str = (v: unknown, max = 300) => (typeof v === "string" ? v.trim().slice(0, max) : "");
-const blobUrl = (v: unknown) =>
-  typeof v === "string" && /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\//.test(v) ? v : undefined;
+export type { ContractorApplication };
 
 export async function POST(req: Request) {
   if (!process.env.BLOB_READ_WRITE_TOKEN) {
@@ -39,6 +26,8 @@ export async function POST(req: Request) {
   if (b.website_hp) return NextResponse.json({ ok: true }); // honeypot
 
   const app: ContractorApplication = {
+    id: newId(),
+    token: newToken(),
     submittedAt: new Date().toISOString(),
     company: str(b.company, 120),
     contactName: str(b.contactName, 120),
@@ -75,11 +64,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: `Please add ${missing.join(", ")}.` }, { status: 400 });
   }
 
-  const slug = app.company.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "contractor";
-  await put(`contractor-applications/${app.submittedAt.slice(0, 10)}-${slug}.json`, JSON.stringify(app, null, 2), {
-    access: "public",
-    contentType: "application/json",
-    addRandomSuffix: true,
-  });
-  return NextResponse.json({ ok: true });
+  await saveApplication(app);
+  await syncContractorToMailerLite(app);
+  return NextResponse.json({ ok: true, missing: missingItems(app), updateLink: updateLink(app) });
 }

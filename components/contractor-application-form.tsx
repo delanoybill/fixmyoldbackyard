@@ -22,6 +22,7 @@ export function ContractorApplicationForm() {
   const [progress, setProgress] = useState("");
   const [error, setError] = useState("");
   const [forewordWords, setForewordWords] = useState(0);
+  const [result, setResult] = useState<{ missing: string[]; updateLink?: string } | null>(null);
 
   function checkFile(f: File | undefined | null) {
     if (!f) return;
@@ -77,6 +78,7 @@ export function ContractorApplicationForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || "Something went wrong.");
+      setResult({ missing: data.missing || [], updateLink: data.updateLink });
       setStatus("done");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
@@ -88,12 +90,26 @@ export function ContractorApplicationForm() {
   }
 
   if (status === "done") {
+    const missing = result?.missing || [];
     return (
-      <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-8 text-center">
+      <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-8">
         <h3 className="text-2xl font-bold">Thanks, we&apos;ve got it.</h3>
         <p className="mt-3 text-muted-foreground">
-          Billy will review your foreword and photos and get back to you with a proof and a quote.
+          A confirmation is on its way to your inbox. Billy will review your foreword and photos and get back to you
+          with a proof and a quote.
         </p>
+        {missing.length > 0 && (
+          <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-left">
+            <p className="font-semibold">To finish your edition we still need:</p>
+            <ul className="mt-2 list-disc pl-6 text-sm">{missing.map((m) => <li key={m}>{m}</li>)}</ul>
+            {result?.updateLink && (
+              <a href={result.updateLink} className="mt-4 inline-block rounded-md bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">
+                Add them now
+              </a>
+            )}
+            <p className="mt-2 text-xs text-muted-foreground">The same link is in your confirmation email, so you can come back later.</p>
+          </div>
+        )}
       </div>
     );
   }
