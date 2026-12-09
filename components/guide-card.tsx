@@ -37,7 +37,21 @@ export function GuideCard({ guide }: { guide: Guide }) {
               Coming soon — {guide.price} · Notify me
             </a>
           )}
-          {guide.pages && <p className="mt-2 text-center text-xs text-muted-foreground">{guide.pages} · Instant PDF</p>}
+          {guide.paperbackUrl && (
+            <a
+              href={guide.paperbackUrl}
+              target="_blank"
+              rel="noopener"
+              className="mt-2 block rounded-md border border-emerald-600 px-4 py-2.5 text-center text-sm font-semibold text-emerald-700 hover:bg-emerald-50"
+            >
+              Buy the Paperback — {guide.paperbackPrice ?? guide.price}
+            </a>
+          )}
+          {guide.pages && (
+            <p className="mt-2 text-center text-xs text-muted-foreground">
+              {guide.pages} · Instant PDF{guide.paperbackUrl ? " or printed paperback" : ""}
+            </p>
+          )}
         </div>
       </div>
     </div>
