@@ -29,12 +29,13 @@ export const BOOK = {
   regularPrice: "$39.95",
   points: [
     "6 design chapters: planning, surfaces, patio covers, outdoor kitchens, features, finishing touches",
-    "175+ recipes for the grill, smoker, griddle and pizza oven",
+    "100+ recipes for the grill, smoker, griddle and pizza oven",
     "Real job photos, real costs, and the mistakes to avoid",
   ],
 };
 
-// Fix My Old guides. Add a buyUrl (Payhip link) when a guide goes on sale;
+// Fix My Old guides. buyUrl = Payhip PDF, paperbackUrl = BookSpace print edition.
+// Add a buyUrl when a guide goes on sale;
 // until then the card shows "Coming soon" with an email-me link.
 export type Guide = {
   number: number;
@@ -44,6 +45,8 @@ export type Guide = {
   pages?: string;
   price: string;
   buyUrl?: string;
+  paperbackUrl?: string;
+  paperbackPrice?: string;
   topics: string[];
 };
 
@@ -53,9 +56,11 @@ export const GUIDES: Guide[] = [
     title: "The Outdoor Kitchen Guide",
     subtitle: "Planning, Appliances & Building It Right",
     cover: "/images/guide-outdoor-kitchen.jpg",
-    pages: "23 pages",
+    pages: "32 pages",
     price: "$14.95",
     buyUrl: "https://payhip.com/b/op25v",
+    paperbackUrl: "https://bookspace.com/fixmyold/the-outdoor-kitchen-guide",
+    paperbackPrice: "$14.95",
     topics: ["Costs", "Layout", "Appliances", "Permits", "Checklist"],
   },
   {
@@ -63,9 +68,11 @@ export const GUIDES: Guide[] = [
     title: "The Patio Cover Guide",
     subtitle: "Shade, Style & Building It Right",
     cover: "/images/guide-patio-cover.jpg",
-    pages: "19 pages",
+    pages: "32 pages",
     price: "$14.95",
     buyUrl: "https://payhip.com/b/oZFKp",
+    paperbackUrl: "https://bookspace.com/fixmyold/the-patio-cover-guide",
+    paperbackPrice: "$14.95",
     topics: ["Costs", "Cover types", "Permits", "Fans & lights", "Checklist"],
   },
   {
@@ -73,9 +80,11 @@ export const GUIDES: Guide[] = [
     title: "The Landscaping Guide",
     subtitle: "Plants, Water & Building It Right",
     cover: "/images/guide-landscaping.jpg",
-    pages: "20 pages",
+    pages: "32 pages",
     price: "$14.95",
     buyUrl: "https://payhip.com/b/W3nrd",
+    paperbackUrl: "https://bookspace.com/fixmyold/the-landscaping-guide",
+    paperbackPrice: "$14.95",
     topics: ["Costs", "Turf vs. grass", "Rebates", "Irrigation", "Walls", "Checklist"],
   },
   {
@@ -83,9 +92,11 @@ export const GUIDES: Guide[] = [
     title: "The Pool Remodel Guide",
     subtitle: "Resurfacing, Tile, Decks & Doing It Right",
     cover: "/images/guide-pool.jpg",
-    pages: "16 pages",
+    pages: "32 pages",
     price: "$14.95",
     buyUrl: "https://payhip.com/b/tGzJw",
+    paperbackUrl: "https://bookspace.com/fixmyold/the-pool-remodel-guide",
+    paperbackPrice: "$14.95",
     topics: ["Costs", "Finishes", "Tile & coping", "Equipment", "Safety", "Checklist"],
   },
   {
@@ -93,9 +104,11 @@ export const GUIDES: Guide[] = [
     title: "The Home Electrical Guide",
     subtitle: "EV Chargers, Solar, Generators & Backyard Power",
     cover: "/images/guide-electrical.jpg",
-    pages: "18 pages",
+    pages: "32 pages",
     price: "$14.95",
     buyUrl: "https://payhip.com/b/4Oq3C",
+    paperbackUrl: "https://bookspace.com/fixmyold/the-home-electrical-guide",
+    paperbackPrice: "$14.95",
     topics: ["Panel upgrades", "EV charging", "Solar & batteries", "Generators", "Backyard power", "Checklist"],
   },
 ];
