@@ -2,6 +2,7 @@
 import { SITE, type Guide } from "@/lib/site-data";
 
 export function GuideCard({ guide }: { guide: Guide }) {
+  const series = guide.series ?? "Fix My Old";
   const notify = `mailto:${SITE.email}?subject=${encodeURIComponent(
     `Let me know when ${guide.title} is available`,
   )}`;
@@ -11,13 +12,15 @@ export function GuideCard({ guide }: { guide: Guide }) {
         <img src={guide.cover} alt={`${guide.title} cover`} className="aspect-[700/906] w-full object-cover" />
       ) : (
         <div className="flex aspect-[700/906] w-full flex-col items-center justify-center bg-neutral-900 p-6 text-center text-white">
-          <p className="text-xs uppercase tracking-[0.2em] text-amber-400">Fix My Old Backyard · Guide No. {guide.number}</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-amber-400">{series} Backyard · Guide No. {guide.number}</p>
           <p className="mt-4 text-2xl font-bold">{guide.title}</p>
           <p className="mt-2 text-sm text-neutral-400">In the works</p>
         </div>
       )}
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600">Guide No. {guide.number}</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600">
+          {guide.series ? `${guide.series} · ` : ""}Guide No. {guide.number}
+        </p>
         <h3 className="mt-1 font-semibold">{guide.title}</h3>
         <p className="mt-1 text-sm text-muted-foreground">{guide.subtitle}</p>
         <p className="mt-3 text-xs text-muted-foreground">{guide.topics.join(" · ")}</p>
@@ -34,7 +37,7 @@ export function GuideCard({ guide }: { guide: Guide }) {
               href={notify}
               className="block rounded-md border border-border px-4 py-2.5 text-center text-sm font-semibold hover:bg-muted"
             >
-              Coming soon — {guide.price} · Notify me
+              {guide.paperbackUrl ? "PDF coming soon · Notify me" : `Coming soon — ${guide.price} · Notify me`}
             </a>
           )}
           {guide.paperbackUrl && (
@@ -49,7 +52,10 @@ export function GuideCard({ guide }: { guide: Guide }) {
           )}
           {guide.pages && (
             <p className="mt-2 text-center text-xs text-muted-foreground">
-              {guide.pages} · Instant PDF{guide.paperbackUrl ? " or printed paperback" : ""}
+              {guide.pages} ·{" "}
+              {guide.buyUrl
+                ? `Instant PDF${guide.paperbackUrl ? " or printed paperback" : ""}`
+                : "Printed paperback"}
             </p>
           )}
         </div>

@@ -38,6 +38,7 @@ export const BOOK = {
 // Add a buyUrl when a guide goes on sale;
 // until then the card shows "Coming soon" with an email-me link.
 export type Guide = {
+  series?: "Fix My Old" | "Build My New"; // defaults to Fix My Old
   number: number;
   title: string;
   subtitle: string;
@@ -111,7 +112,60 @@ export const GUIDES: Guide[] = [
     paperbackPrice: "$14.95",
     topics: ["Panel upgrades", "EV charging", "Solar & batteries", "Generators", "Backyard power", "Checklist"],
   },
+  {
+    number: 6,
+    title: "The Deck & Fence Guide",
+    subtitle: "Wood, Composite, Aluminum & Vinyl Compared",
+    cover: "/images/guide-deck-fence.jpg",
+    pages: "32 pages",
+    price: "$14.95",
+    paperbackUrl: "https://bookspace.com/fixmyold/the-deck-and-fence-guide",
+    paperbackPrice: "$14.95",
+    topics: ["Repair or replace", "Materials", "Fence rules", "Gates", "20-year cost", "Checklist"],
+  },
 ];
+
+// Build My New guides: new projects rather than fixes. Same format and price.
+export const BUILD_GUIDES: Guide[] = [
+  {
+    series: "Build My New",
+    number: 1,
+    title: "The New Pool Guide",
+    subtitle: "Planning, Building & Doing It Right",
+    cover: "/images/guide-new-pool.jpg",
+    pages: "32 pages",
+    price: "$14.95",
+    paperbackUrl: "https://bookspace.com/fixmyold/the-new-pool-guide",
+    paperbackPrice: "$14.95",
+    topics: ["Concrete vs. fiberglass", "Design", "Equipment", "Safety", "Costs", "Checklist"],
+  },
+  {
+    series: "Build My New",
+    number: 2,
+    title: "The New Sunroom Guide",
+    subtitle: "Patio Enclosures, Three-Season & Four-Season Rooms",
+    cover: "/images/guide-sunroom.jpg",
+    pages: "32 pages",
+    price: "$14.95",
+    paperbackUrl: "https://bookspace.com/fixmyold/the-new-sunroom-guide",
+    paperbackPrice: "$14.95",
+    topics: ["Room types", "Building code", "Glass & roofs", "Permits", "Costs", "Checklist"],
+  },
+  {
+    series: "Build My New",
+    number: 3,
+    title: "The New ADU Guide",
+    subtitle: "Backyard Homes, Garage Conversions & Junior ADUs",
+    cover: "/images/guide-adu.jpg",
+    pages: "32 pages",
+    price: "$14.95",
+    paperbackUrl: "https://bookspace.com/fixmyold/the-new-adu-guide",
+    paperbackPrice: "$14.95",
+    topics: ["ADU types", "California law", "Design", "Costs", "Renting it out", "Checklist"],
+  },
+];
+
+export const ALL_GUIDES: Guide[] = [...GUIDES, ...BUILD_GUIDES];
 
 export const DESIGN_OFFER = {
   price: "$125",

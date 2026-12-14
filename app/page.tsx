@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE, GUIDES } from "@/lib/site-data";
+import { SITE, GUIDES, BUILD_GUIDES, ALL_GUIDES } from "@/lib/site-data";
 import { BookPromo } from "@/components/book-promo";
 import { GuideCard } from "@/components/guide-card";
 import { BLOG_POSTS } from "@/lib/blog-data";
@@ -81,7 +81,7 @@ export default function Home() {
               <div className="text-sm text-muted-foreground">Backyards Built</div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-emerald-600">{GUIDES.filter((g) => g.cover).length}</div>
+              <div className="text-3xl font-bold text-emerald-600">{ALL_GUIDES.filter((g) => g.cover).length}</div>
               <div className="text-sm text-muted-foreground">Project Guides</div>
             </div>
           </div>
@@ -126,9 +126,26 @@ export default function Home() {
         <p className="mt-4 max-w-2xl text-muted-foreground">
           Short, practical PDFs, one project each: real costs, layouts, permits and a checklist.
         </p>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="mt-8 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {GUIDES.map((g) => (
             <GuideCard key={g.number} guide={g} />
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 pb-16">
+        <div className="flex items-center justify-between">
+          <h2 className="text-2xl font-bold">The Build My New Guides</h2>
+          <Link href="/guides" className="text-sm font-semibold text-emerald-600 hover:underline">
+            All guides →
+          </Link>
+        </div>
+        <p className="mt-4 max-w-2xl text-muted-foreground">
+          Planning something new? A pool, a sunroom or a backyard home: options, real costs, permits and a checklist.
+        </p>
+        <div className="mt-8 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {BUILD_GUIDES.map((g) => (
+            <GuideCard key={`build-${g.number}`} guide={g} />
           ))}
         </div>
       </section>
